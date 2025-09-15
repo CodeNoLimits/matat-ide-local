@@ -1,0 +1,549 @@
+/* MATAT OS Theme - Thème principal */
+
+/* Variables de thème étendues */
+:root {
+  /* Quantum Colors - Palette évolutive */
+  --quantum-primary: #3b82f6;
+  --quantum-secondary: #8b5cf6;
+  --quantum-accent: #10b981;
+  --quantum-warning: #f59e0b;
+  --quantum-error: #ef4444;
+  --quantum-success: #22c55e;
+
+  /* Quantum Gradients */
+  --quantum-gradient-main: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  --quantum-gradient-card: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.4) 100%);
+  --quantum-gradient-button: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --quantum-gradient-header: linear-gradient(90deg, #1e293b 0%, #334155 50%, #475569 100%);
+
+  /* Quantum Shadows */
+  --quantum-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --quantum-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --quantum-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --quantum-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.25);
+  --quantum-shadow-glow: 0 0 16px rgba(59, 130, 246, 0.3);
+
+  /* Quantum Animation Timing */
+  --quantum-timing-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --quantum-timing-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --quantum-timing-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --quantum-timing-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* Layout Constants */
+  --header-height: 60px;
+  --sidebar-width: 300px;
+  --status-bar-height: 24px;
+  --modal-z-index: 10000;
+  --overlay-z-index: 9999;
+}
+
+/* Quantum Theme Classes */
+.quantum-theme {
+  color-scheme: dark;
+  --webkit-color-scheme: dark;
+}
+
+/* Agent Colors - Couleurs spécifiques par agent */
+.agent-general { --agent-color: #3b82f6; }
+.agent-file { --agent-color: #059669; }
+.agent-git { --agent-color: #dc2626; }
+.agent-build { --agent-color: #d97706; }
+.agent-test { --agent-color: #7c3aed; }
+.agent-deploy { --agent-color: #0ea5e9; }
+.agent-debug { --agent-color: #7c2d12; }
+.agent-ai { --agent-color: #8b5cf6; }
+.agent-database { --agent-color: #ef4444; }
+.agent-api { --agent-color: #10b981; }
+
+/* Status Colors */
+.status-active { color: var(--quantum-success); }
+.status-busy { color: var(--quantum-warning); }
+.status-error { color: var(--quantum-error); }
+.status-idle { color: var(--text-muted); }
+.status-offline { color: var(--text-faded); }
+
+/* Interactive Elements */
+.quantum-button {
+  background: var(--quantum-gradient-button);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all var(--quantum-timing-normal);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.quantum-button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--quantum-shadow-glow);
+}
+
+.quantum-button:active {
+  transform: translateY(0);
+}
+
+.quantum-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s;
+}
+
+.quantum-button:hover::before {
+  left: 100%;
+}
+
+/* Quantum Cards */
+.quantum-card {
+  background: var(--quantum-gradient-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all var(--quantum-timing-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.quantum-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+}
+
+.quantum-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--quantum-shadow-lg);
+  border-color: var(--quantum-primary);
+}
+
+/* Quantum Inputs */
+.quantum-input {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  transition: all var(--quantum-timing-fast);
+  width: 100%;
+}
+
+.quantum-input:focus {
+  outline: none;
+  border-color: var(--quantum-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.quantum-input::placeholder {
+  color: var(--text-faded);
+}
+
+/* Quantum Animations */
+@keyframes quantum-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes quantum-glow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(59, 130, 246, 0.6);
+  }
+}
+
+@keyframes quantum-pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes quantum-matrix {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes quantum-data-flow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Quantum Effects */
+.quantum-float {
+  animation: quantum-float 6s ease-in-out infinite;
+}
+
+.quantum-glow {
+  animation: quantum-glow 2s ease-in-out infinite;
+}
+
+.quantum-pulse-ring::before {
+  content: '';
+  position: absolute;
+  border: 1px solid var(--quantum-primary);
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  animation: quantum-pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+/* Quantum Matrix Background */
+.quantum-matrix {
+  background:
+    radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    linear-gradient(45deg, rgba(16, 185, 129, 0.05) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(16, 185, 129, 0.05) 25%, transparent 25%);
+  background-size: 50px 50px, 80px 80px, 20px 20px, 20px 20px;
+  animation: quantum-matrix 20s linear infinite;
+}
+
+/* Data Flow Effect */
+.quantum-data-flow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--quantum-primary) 20%,
+    var(--quantum-accent) 40%,
+    var(--quantum-secondary) 60%,
+    var(--quantum-primary) 80%,
+    transparent 100%
+  );
+  animation: quantum-data-flow 3s linear infinite;
+}
+
+/* Quantum Typography */
+.quantum-title {
+  background: linear-gradient(135deg, var(--quantum-primary), var(--quantum-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.quantum-code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', monospace;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.9em;
+  color: var(--quantum-accent);
+}
+
+/* Quantum Status Indicators */
+.quantum-status {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantum-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Quantum Progress */
+.quantum-progress {
+  background: rgba(30, 41, 59, 0.8);
+  border-radius: 8px;
+  height: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.quantum-progress-bar {
+  background: linear-gradient(90deg, var(--quantum-primary), var(--quantum-accent));
+  height: 100%;
+  border-radius: 8px;
+  transition: width var(--quantum-timing-normal);
+  position: relative;
+}
+
+.quantum-progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: quantum-data-flow 2s linear infinite;
+}
+
+/* Quantum Loading */
+.quantum-loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(59, 130, 246, 0.2);
+  border-radius: 50%;
+  border-top-color: var(--quantum-primary);
+  animation: spin 1s linear infinite;
+}
+
+/* Quantum Tooltip */
+.quantum-tooltip {
+  position: relative;
+}
+
+.quantum-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.95);
+  color: var(--text-primary);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--quantum-timing-fast);
+  z-index: 1000;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--quantum-shadow-lg);
+}
+
+.quantum-tooltip:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* Quantum Badges */
+.quantum-badge {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--quantum-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.quantum-badge.success {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.2);
+  color: var(--quantum-success);
+}
+
+.quantum-badge.warning {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.2);
+  color: var(--quantum-warning);
+}
+
+.quantum-badge.error {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: var(--quantum-error);
+}
+
+/* Quantum Layout Helpers */
+.quantum-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.quantum-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.quantum-flex {
+  display: flex;
+  gap: 16px;
+}
+
+.quantum-flex.column {
+  flex-direction: column;
+}
+
+.quantum-flex.center {
+  align-items: center;
+  justify-content: center;
+}
+
+.quantum-flex.between {
+  justify-content: space-between;
+}
+
+/* Quantum Media Queries */
+@media (max-width: 1024px) {
+  .quantum-container {
+    padding: 0 16px;
+  }
+
+  .quantum-grid {
+    gap: 16px;
+  }
+
+  .quantum-flex {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 50px;
+    --sidebar-width: 280px;
+  }
+
+  .quantum-container {
+    padding: 0 12px;
+  }
+
+  .quantum-grid {
+    gap: 12px;
+  }
+
+  .quantum-flex {
+    gap: 8px;
+  }
+
+  .quantum-button {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  .quantum-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .quantum-container {
+    padding: 0 8px;
+  }
+
+  .quantum-grid {
+    gap: 8px;
+  }
+
+  .quantum-flex {
+    gap: 6px;
+  }
+
+  .quantum-button {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .quantum-card {
+    padding: 8px;
+  }
+}
+
+/* Quantum Dark Mode Enhancements */
+@media (prefers-color-scheme: dark) {
+  .quantum-theme {
+    /* Déjà optimisé pour le mode sombre */
+  }
+}
+
+/* Quantum High Performance */
+.quantum-gpu {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Quantum Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .quantum-float,
+  .quantum-glow,
+  .quantum-pulse-ring::before,
+  .quantum-matrix,
+  .quantum-data-flow::after,
+  .quantum-progress-bar::after {
+    animation: none !important;
+  }
+
+  .quantum-button:hover,
+  .quantum-card:hover {
+    transform: none !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .quantum-card {
+    border-width: 2px;
+  }
+
+  .quantum-input:focus {
+    border-width: 2px;
+  }
+
+  .quantum-badge {
+    border-width: 2px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .quantum-theme {
+    background: white !important;
+    color: black !important;
+  }
+
+  .quantum-card {
+    border: 1px solid #ccc !important;
+    background: white !important;
+  }
+
+  .quantum-button {
+    background: #007acc !important;
+    color: white !important;
+  }
+}

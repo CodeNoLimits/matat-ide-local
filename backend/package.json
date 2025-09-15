@@ -1,0 +1,27 @@
+{
+  "name": "matat-ide-backend",
+  "version": "1.0.0",
+  "description": "Backend pour MATAT IDE - Supérieur à Replit 2025",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "node-pty": "^1.0.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "matat",
+    "ide",
+    "quantum",
+    "claude"
+  ],
+  "author": "MATAT OS",
+  "license": "MIT"
+}

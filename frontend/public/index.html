@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="MATAT OS v8.0 Quantum - IDE Local Avancé avec Claude Code intégré" />
+
+    <!-- Préchargement des polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Meta tags pour le SEO et le partage -->
+    <meta property="og:title" content="MATAT OS v8.0 Quantum" />
+    <meta property="og:description" content="IDE révolutionnaire avec Claude Code et système d'agents multiples" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="%PUBLIC_URL%/logo192.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MATAT OS v8.0 Quantum" />
+    <meta name="twitter:description" content="IDE révolutionnaire avec Claude Code et système d'agents multiples" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+
+    <!-- Manifest pour PWA -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Styles pour le loading initial -->
+    <style>
+      /* Écran de chargement MATAT OS */
+      #loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+        z-index: 99999;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+
+      #loading-screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loading-logo {
+        font-size: 4rem;
+        margin-bottom: 2rem;
+        animation: quantum-pulse 2s ease-in-out infinite;
+      }
+
+      .loading-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.025em;
+      }
+
+      .loading-version {
+        font-size: 1rem;
+        color: #94a3b8;
+        margin-bottom: 3rem;
+      }
+
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid #334155;
+        border-top: 3px solid #3b82f6;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 1rem;
+      }
+
+      .loading-text {
+        color: #64748b;
+        font-size: 0.9rem;
+      }
+
+      @keyframes quantum-pulse {
+        0%, 100% {
+          transform: scale(1);
+          filter: hue-rotate(0deg);
+        }
+        50% {
+          transform: scale(1.1);
+          filter: hue-rotate(180deg);
+        }
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* Cache le contenu pendant le chargement */
+      #root {
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      #root.loaded {
+        opacity: 1;
+      }
+    </style>
+
+    <title>MATAT OS v8.0 "Quantum"</title>
+  </head>
+  <body>
+    <noscript>
+      <div style="
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #1e293b;
+        color: #f1f5f9;
+        padding: 2rem;
+        border-radius: 12px;
+        border: 1px solid #334155;
+        text-align: center;
+        font-family: Inter, sans-serif;
+      ">
+        <h2>🚫 JavaScript Requis</h2>
+        <p>MATAT OS nécessite JavaScript pour fonctionner.</p>
+        <p>Veuillez activer JavaScript dans votre navigateur.</p>
+      </div>
+    </noscript>
+
+    <!-- Écran de chargement -->
+    <div id="loading-screen">
+      <div class="loading-logo">🧬</div>
+      <div class="loading-title">MATAT OS</div>
+      <div class="loading-version">v8.0 "Quantum"</div>
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Initialisation du système d'agents...</div>
+    </div>
+
+    <!-- Container principal de l'app -->
+    <div id="root"></div>
+
+    <!-- Script pour gérer le loading -->
+    <script>
+      // Cacher l'écran de chargement quand l'app est prête
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const loadingScreen = document.getElementById('loading-screen');
+          const root = document.getElementById('root');
+
+          if (loadingScreen && root) {
+            loadingScreen.classList.add('hidden');
+            root.classList.add('loaded');
+
+            // Supprimer l'écran de chargement après la transition
+            setTimeout(function() {
+              if (loadingScreen.parentNode) {
+                loadingScreen.parentNode.removeChild(loadingScreen);
+              }
+            }, 500);
+          }
+        }, 1500); // Délai minimum pour voir le loading
+      });
+
+      // Easter egg pour les développeurs
+      console.log(`
+🧬 MATAT OS v8.0 "Quantum"
+┌─────────────────────────────────────┐
+│  IDE Révolutionnaire avec:          │
+│  • Claude Code intégré              │
+│  • 10 agents spécialisés           │
+│  • Interface moderne               │
+│  • Système Quantum adaptatif       │
+└─────────────────────────────────────┘
+
+Raccourcis utiles:
+• Ctrl+K : Claude Code
+• Ctrl+Shift+A : Agent Dashboard
+• Escape : Fermer modals
+
+Développé avec ❤️ par l'équipe MATAT OS
+      `);
+
+      // Configuration globale pour debugging
+      if (window.location.hostname === 'localhost') {
+        window.MATAT_DEBUG = true;
+        console.log('🔧 Mode debug activé');
+      }
+    </script>
+  </body>
+</html>
